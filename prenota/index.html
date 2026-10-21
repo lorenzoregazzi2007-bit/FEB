@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prenota da Barber FEB</title>
+  <meta name="description" content="Prenota il tuo taglio da Barber FEB a Minerbio con l'app Take Care.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.barberfeb.it/prenota/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #000; --card: #0f0f0f; --border: #262626; --muted: #9a9a9a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: #fff; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 28px 18px; -webkit-font-smoothing: antialiased; }
+    .box { width: 100%; max-width: 400px; text-align: center; }
+    .logo { width: 104px; height: auto; margin: 0 auto 18px; display: block; }
+    h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: .22em; margin-bottom: 6px; }
+    .sub { font-size: .78rem; letter-spacing: .2em; color: var(--muted); margin-bottom: 30px; }
+    .status { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .95rem; color: #ddd; margin-bottom: 26px; min-height: 24px; }
+    .spinner { width: 18px; height: 18px; border: 2px solid #333; border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 18px; border-radius: 6px; font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; margin-top: 10px; }
+    .btn-white { background: #fff; color: #000; }
+    .btn-ghost { border: 1px solid #3a3a3a; color: #fff; }
+    .btn-wa { border: 1px solid #1f7a45; color: #fff; }
+    .hint { font-size: .78rem; color: var(--muted); line-height: 1.55; margin-top: 18px; }
+    .hidden { display: none !important; }
+    .qr { width: 196px; height: 196px; background: #fff; padding: 12px; border-radius: 8px; margin: 0 auto 14px; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .back { display: inline-block; margin-top: 26px; font-size: .75rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <img class="logo" src="../assets/logo-white.png" alt="Barber FEB">
+    <h1>BARBER FEB</h1>
+    <div class="sub">PRENOTA IL TUO TAGLIO</div>
+
+    <!-- Telefono: apertura automatica dell'app -->
+    <div id="mobile">
+      <div class="status" id="status"><span class="spinner"></span><span>Apro Take Care…</span></div>
+      <a class="btn btn-white" id="open-app" href="#">Apri Take Care</a>
+      <a class="btn btn-ghost" id="get-app" href="#">Scarica Take Care</a>
+      <a class="btn btn-wa" href="https://wa.me/393339928198?text=Ciao%20Mattia,%20vorrei%20prenotare%20un%20taglio">Oppure scrivimi su WhatsApp</a>
+      <p class="hint">Se l'app non si apre da sola, tocca <b>Apri Take Care</b>. Non ce l'hai? Tocca <b>Scarica Take Care</b>: dopo l'installazione torna qui e premi di nuovo Apri.</p>
+    </div>
+
+    <!-- Computer: nessuna app, si inquadra il codice con il telefono -->
+    <div id="desktop" class="hidden">
+      <div class="qr" id="qr"></div>
+      <p class="hint" style="margin-top:0">Inquadra il codice con la fotocamera del telefono: si apre direttamente Take Care sulla pagina di Barber FEB.</p>
+      <a class="btn btn-ghost" href="https://panel.takecareproject.it/go/s/cmqspx6b5000o0wmcbdl5d5um" target="_blank" rel="noopener noreferrer">Vedi Barber FEB su Take Care</a>
+      <a class="btn btn-wa" href="https://wa.me/393339928198?text=Ciao%20Mattia,%20vorrei%20prenotare%20un%20taglio" target="_blank" rel="noopener noreferrer">Oppure scrivi su WhatsApp</a>
+    </div>
+
+    <a class="back" href="../">Torna al sito</a>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    // Barber FEB su Take Care
+    var SALON_ID = 'cmqspx6b5000o0wmcbdl5d5um';
+    var APP_LINK = 'takecare://salons/' + SALON_ID;
+    var APP_STORE = 'https://apps.apple.com/it/app/take-care-beauty-wellness/id6760858615';
+    var ANDROID_PACKAGE = 'com.takecaresrl.it';
+    var PLAY_STORE = 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE;
+    // Android: se l'app c'è si apre sul salone, altrimenti Chrome va da solo al Play Store
+    var ANDROID_INTENT = 'intent://salons/' + SALON_ID + '#Intent;scheme=takecare;package=' + ANDROID_PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(PLAY_STORE) + ';end';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    var openApp = document.getElementById('open-app');
+    var getApp = document.getElementById('get-app');
+    var status = document.getElementById('status');
+
+    function showStatus(text) {
+      status.innerHTML = '<span>' + text + '</span>';
+    }
+
+    if (isAndroid) {
+      openApp.href = ANDROID_INTENT;
+      getApp.href = PLAY_STORE;
+      window.location.href = ANDROID_INTENT;
+      setTimeout(function () { showStatus('Non si è aperto? Usa i pulsanti qui sotto.'); }, 2500);
+    } else if (isIOS) {
+      openApp.href = APP_LINK;
+      getApp.href = APP_STORE;
+      // Prova ad aprire l'app: se dopo poco la pagina è ancora visibile, l'app non c'è e si va all'App Store
+      var left = false;
+      var markLeft = function () { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', markLeft);
+      window.addEventListener('pagehide', function () { left = true; });
+      window.location.href = APP_LINK;
+      setTimeout(function () {
+        if (!left && !document.hidden) {
+          showStatus('Ti porto all\'App Store…');
+          window.location.href = APP_STORE;
+        }
+      }, 1600);
+      setTimeout(function () { showStatus('Non si è aperto? Usa i pulsanti qui sotto.'); }, 4000);
+    } else {
+      // Computer
+      document.getElementById('mobile').classList.add('hidden');
+      document.getElementById('desktop').classList.remove('hidden');
+      try {
+        var q = qrcode(0, 'M');
+        q.addData('https://www.barberfeb.it/prenota/');
+        q.make();
+        document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } catch (e) {
+        document.getElementById('qr').classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
